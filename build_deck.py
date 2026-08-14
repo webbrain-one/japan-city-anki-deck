@@ -3,7 +3,6 @@
 The deck is split into three subdecks so each study mode is optional:
 
     Japanese Cities::Maps            label-free map  -> name the city
-    Japanese Cities::Romaji Names    Japanese name  <-> romaji (both directions)
     Japanese Cities::Hiragana Names  Japanese name  <-> hiragana (both directions)
 
 A user who only wants one mode can suspend/delete the other subdecks. The
@@ -49,6 +48,15 @@ NAMES_TEMPLATES = [
     {
         "name": "Romaji to JP",
         "qfmt": '{{CityRomaji}}<br><span class="sub">{{PrefectureRomaji}}</span>',
+        "afmt": '{{FrontSide}}<hr>{{CityJP}}<br><span class="sub">{{PrefectureJP}}</span>',
+    },
+        "name": "JP to Hiragana",
+        "qfmt": '{{CityJP}}<br><span class="sub">{{PrefectureJP}}</span>',
+        "afmt": '{{FrontSide}}<hr>{{CityHira}}<br><span class="sub">{{PrefectureHira}}</span>',
+    },
+    {
+        "name": "Hiragana to JP",
+        "qfmt": '{{CityHira}}<br><span class="sub">{{PrefectureHira}}</span>',
         "afmt": '{{FrontSide}}<hr>{{CityJP}}<br><span class="sub">{{PrefectureJP}}</span>',
     },
 ]
@@ -101,7 +109,7 @@ def main():
     )
     names_model = genanki.Model(
         MODEL_NAMES_ID, "JP City Names",
-        fields=[{"name": n} for n in ("CityJP", "CityRomaji", "PrefectureJP", "PrefectureRomaji")],
+        fields=[{"name": n} for n in ("CityJP", "CityHira", "PrefectureJP", "PrefectureHira")],
         templates=NAMES_TEMPLATES, css=CSS,
     )
     hira_model = genanki.Model(
@@ -135,7 +143,7 @@ def main():
                 model=map_model, fields=[cjp, crom, pjp, prom, pop, map_field],
                 guid=genanki.guid_for(pjp, cjp, "map")))
             names_deck.add_note(genanki.Note(
-                model=names_model, fields=[cjp, crom, pjp, prom],
+                model=names_model, fields=[cjp, chira, pjp, phira],
                 guid=genanki.guid_for(pjp, cjp, "names")))
             if chira:
                 hira_deck.add_note(genanki.Note(
